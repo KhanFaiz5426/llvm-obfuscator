@@ -162,13 +162,11 @@ int main(int argc, char *argv[]) {
                          ",instr-sub=" + std::string(enableInstrSub ? "true" : "false") + ")";
 
 
-    std::cerr << "Debug: Report file path before opt: " << reportFile << "\n";
     std::string optLogFile = buildDir + "/opt_output.log";
     cmd = "opt -load-pass-plugin=./" + pluginPath + 
           " -passes='" + passes + "' " + 
           " -report-file=" + reportFile + 
           " " + bcFile + " -o " + obfBcFile + " > " + optLogFile + " 2>&1";
-    std::cerr << "Debug: Full opt command: " << cmd << "\n"; // Still print the command
     result = system(cmd.c_str());
     std::ifstream logStream(optLogFile);
     if (logStream.is_open()) {
